@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Lo que buscas</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:#fff}
+body{display:flex;justify-content:center;align-items:center;padding:12px 16px;font:italic 600 1rem "Playfair Display",Georgia,serif;color:#111;text-align:center}
+main{position:relative;width:100%;max-width:420px;height:100%;max-height:880px;border:6px solid #111;border-radius:30px;background:#fff;box-shadow:0 0 0 2px #666,0 14px 30px rgba(0,0,0,.25)}
+main::before,main::after{content:"";position:absolute;width:5px;background:#111;border-radius:4px}
+main::before{right:-13px;top:130px;height:110px}
+main::after{right:-13px;top:265px;height:60px}
+.pantalla{position:absolute;inset:0;display:flex;overflow:hidden;border-radius:24px}
+.final .pantalla{background:#000}
+.final .firma{color:#fff;text-shadow:none}
+.isla{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:15px;height:15px;border-radius:50%;background:#111;box-shadow:0 0 0 2px #333;z-index:2}
+.firma{position:absolute;top:13px;right:26px;z-index:2;font-size:1.05rem;text-shadow:0 0 5px #fff}
+#inicio{margin:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:24px;padding:44px 14px 16px}
+#escena{position:absolute;inset:0}
+[hidden]{display:none!important}
+h1{margin:0;font-size:clamp(2.3rem,10vw,3.6rem);line-height:1.15}
+.flecha{width:64px;height:110px;fill:none;stroke:#000;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;animation:baja .7s ease-in-out infinite alternate}
+@keyframes baja{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.flecha{animation:none}}
+button{font:italic 700 1.9rem "Playfair Display",Georgia,serif;letter-spacing:.04em;color:#fff;background:#000;border:0;border-radius:999px;padding:12px 60px 16px;cursor:pointer;box-shadow:0 5px 0 #777}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #777}
+button:focus-visible{outline:3px solid #000;outline-offset:4px}
+video,img{position:absolute;inset:0;width:100%;height:100%}
+video{object-fit:cover}
+img{object-fit:contain}
+</style>
+</head>
+<body>
+<main>
+  <div class="isla" aria-hidden="true"></div>
+  <span class="firma">yzkャ</span>
+  <div class="pantalla">
+  <section id="inicio">
+    <h1>Lo que buscas</h1>
+    <svg class="flecha" viewBox="0 0 64 110" aria-hidden="true"><path d="M32 6V100M8 74l24 28 24-28"/></svg>
+    <button id="next" type="button">Next</button>
+  </section>
+  <section id="escena" hidden>
+    <video id="video" src="gato.mp4" playsinline preload="auto"></video>
+    <img id="foto" src="gato.jpg" alt="Gatito con el texto: en todo te metes menos a bañar" hidden>
+  </section>
+  </div>
+</main>
+<script>
+var video = document.getElementById('video');
+var foto = document.getElementById('foto');
+function verFoto() {
+  video.pause();
+  video.hidden = true;
+  foto.hidden = false;
+  document.querySelector('main').classList.add('final');
+}
+video.addEventListener('ended', verFoto);
+video.addEventListener('error', verFoto);
+document.getElementById('next').addEventListener('click', function () {
+  document.getElementById('inicio').hidden = true;
+  document.getElementById('escena').hidden = false;
+  var p = video.play();
+  if (p) p.catch(function () { video.controls = true; });
+});
+</script>
+</body>
+</html>
